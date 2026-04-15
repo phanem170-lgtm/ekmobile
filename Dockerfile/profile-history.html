@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Lịch sử đơn hàng - EK Mobile</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <script>
+        if (localStorage.getItem("isLoggedIn") !== "true") {
+            window.location.href = "login.html"; 
+        }
+    </script>
+</head>
+<body style="margin: 0; font-family: Arial, sans-serif; background-color: #f4f4f4;">
+
+    <nav style="background: #fff; padding: 10px 0; border-bottom: 2px solid #FED100;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto;">
+            <a href="index.html">
+                <img src="image/OIP.jpg" style="width: 80px; height: auto;" alt="Logo Văn Lang">
+            </a>
+            <div class="menu" style="display: flex; gap: 20px;">
+                <a href="index.html" style="color: black; font-weight: bold; text-decoration: none;">TRANG CHỦ</a>
+                <a href="profile-history.html" style="color: black; font-weight: bold; text-decoration: none;">ĐƠN HÀNG</a>
+                <a href="#" onclick="logout()" style="color: red; font-weight: bold; text-decoration: none;">ĐĂNG XUẤT</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="max-width: 1000px; margin: 0 auto; padding: 20px; background: white; margin-top: 20px; border-radius: 8px;">
+        <h2 style="margin-top: 10px; margin-bottom: 30px; text-transform: uppercase;">Lịch sử mua hàng</h2>
+        <table border="1" style="width: 100%; border-collapse: collapse; text-align: center;">
+            <thead style="background: #FED100;">
+                <tr>
+                    <th style="padding: 12px;">Tên sản phẩm</th>
+                    <th>Giá tiền</th>
+                    <th>Ngày mua</th>
+                </tr>
+            </thead>
+            <tbody id="cart-data"></tbody>
+            <tfoot>
+                <tr>
+                    <td style="text-align: right; font-weight: bold; padding: 15px; font-size: 18px;">TỔNG CỘNG:</td>
+                    <td colspan="2" id="total-price" style="color: red; font-weight: bold; font-size: 18px; padding: 15px; text-align: left;">0đ</td>
+                </tr>
+            </tfoot>
+        </table>
+        <br>
+        
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 10px;">
+            <a href="index.html" style="color: #007bff; text-decoration: underline; font-weight: bold;">Quay lại mua tiếp</a>
+            <button onclick="checkout()" style="background: #28a745; color: white; border: none; padding: 15px 30px; font-weight: bold; cursor: pointer; border-radius: 5px;">
+                XÁC NHẬN THANH TOÁN
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const table = document.getElementById('cart-data');
+        const totalPriceEl = document.getElementById('total-price');
+        const data = JSON.parse(localStorage.getItem('vlu_cart')) || [];
+
+        let total = 0;
+
+        if (data.length === 0) {
+            table.innerHTML = "<tr><td colspan='3' style='padding: 20px;'>Giỏ hàng của bạn đang trống!</td></tr>";
+        } else {
+            table.innerHTML = data.map(item => {
+                total += item.price;
+                return `
+                    <tr>
+                        <td style="padding:15px">${item.name}</td>
+                        <td>${item.price.toLocaleString()}đ</td>
+                        <td>${item.date}</td>
+                    </tr>
+                `;
+            }).join('');
+            
+            totalPriceEl.innerText = total.toLocaleString() + 'đ';
+        }
+
+        function checkout() {
+            if (data.length === 0) {
+                alert("Giỏ hàng của bạn đang trống!");
+                return;
+            }
+            localStorage.removeItem('vlu_cart'); 
+            window.location.href = "success.html";
+        }
+
+        function logout() {
+            localStorage.removeItem("isLoggedIn"); 
+            window.location.href = "login.html"; 
+        }
+    </script>
+</body>
+</html>

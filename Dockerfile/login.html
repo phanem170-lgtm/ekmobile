@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng nhập - EK Mobile</title>
+    <style>
+        * { box-sizing: border-box; font-family: Arial, sans-serif; }
+        body { margin: 0; background-color: #f4f4f4; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .login-box { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); width: 400px; text-align: center; border-top: 5px solid #d32f2f; }
+        .login-box h2 { color: #d32f2f; margin-top: 0; margin-bottom: 10px; }
+        .login-box p { color: #666; margin-bottom: 25px; }
+        .input-group { margin-bottom: 20px; text-align: left; }
+        .input-group label { display: block; font-weight: bold; margin-bottom: 5px; color: #555; font-size: 14px;}
+        .input-group input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 5px; font-size: 16px; outline: none; }
+        .input-group input:focus { border-color: #d32f2f; }
+        .btn-login { width: 100%; padding: 15px; background: #d32f2f; color: white; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn-login:hover { background: #b71c1c; }
+        .link { margin-top: 20px; font-size: 14px; }
+        .link a { color: #d32f2f; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="login-box">
+        <h2>ĐĂNG NHẬP</h2>
+        <p>Hệ thống EK Mobile</p>
+        
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" placeholder="Nhập email...">
+        </div>
+        
+        <div class="input-group">
+            <label>Mật khẩu</label>
+            <input type="password" placeholder="Nhập mật khẩu...">
+        </div>
+
+        <button class="btn-login" onclick="login()">ĐĂNG NHẬP NGAY</button>
+        
+        <div class="link">
+            Chưa có tài khoản? <a href="register.html">Đăng ký tại đây</a>
+        </div>
+    </div>
+
+    <script>
+        function login() {
+            localStorage.setItem("isLoggedIn", "true");
+            alert("Đăng nhập thành công! Chào mừng đến EK Mobile.");
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>

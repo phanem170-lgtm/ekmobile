@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>EK Mobile - Điện thoại VLU</title>
+    <link rel="stylesheet" href="style.css"> 
+    <script src="https://kit.fontawesome.com/54f0cb7e4a.js" crossorigin="anonymous"></script>
+
+    <script>
+        if (localStorage.getItem("isLoggedIn") !== "true") {
+            window.location.href = "login.html"; 
+        }
+    </script>
+</head>
+<body style="margin: 0; font-family: Arial, sans-serif; background-color: #f4f4f4;">
+    <nav style="background: #fff; padding: 10px 0; border-bottom: 2px solid #FED100;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto;">
+            <a href="index.html">
+                <img src="image/OIP.jpg" style="width: 80px; height: auto;" alt="Logo Văn Lang">
+            </a>
+            
+            <div class="menu" style="display: flex; gap: 20px;">
+                <a href="index.html" style="color: black; font-weight: bold; text-decoration: none;">TRANG CHỦ</a>
+                <a href="profile-history.html" style="color: black; font-weight: bold; text-decoration: none;">ĐƠN HÀNG</a>
+                <a href="#" onclick="logout()" style="color: red; font-weight: bold; text-decoration: none;">ĐĂNG XUẤT</a>
+            </div>
+        </div>
+    </nav>
+
+    <header style="background: #FED100; padding: 20px; text-align: center;">
+        <h1 style="color: red; font-weight: bold; margin: 0;">ĐIỆN THOẠI EK Mobile - NHÓM PHAN TUẤN EM & LÊ ANH KHOA</h1>
+    </header>
+
+    <div class="container" style="max-width: 1200px; margin: 0 auto;">
+        <div id="product-list" class="slider-product-one-content-items" style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 20px;"></div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function logout() {
+            localStorage.removeItem("isLoggedIn");
+            window.location.href = "login.html";
+        }
+    </script>
+</body>
+</html>
